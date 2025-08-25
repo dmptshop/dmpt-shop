@@ -1,0 +1,299 @@
+<!--
+  FILENAME & REPO GUIDE (GitHub Pages)
+  -----------------------------------
+  ✅ এই ফাইলটি ঠিক এই নামেই সেভ করুন: index.html
+  ✅ User/Org সাইট চাইলে repo নাম হবে: username.github.io (username = আপনার GitHub ইউজারনেম)
+  ✅ Project সাইট চাইলে যেকোনো repo নাম চলবে → Settings → Pages → Deploy from a branch → main / (root)
+  ✅ কাস্টম ডোমেইন ব্যবহার করলে root-এ একটি CNAME ফাইল যোগ করুন; ভিতরে লিখুন: yourdomain.com বা www.yourdomain.com
+-->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>আমার ওয়েবসাইট — আপনার ব্র্যান্ড</title>
+  <meta name="description" content="সহজ, দ্রুত, রেসপনসিভ এক পাতার ওয়েবসাইট — GitHub Pages এর জন্য প্রস্তুত।" />
+  <meta name="keywords" content="website, github pages, bangla, portfolio, business" />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="আমার ওয়েবসাইট — আপনার ব্র্যান্ড" />
+  <meta property="og:description" content="সহজ, দ্রুত, রেসপনসিভ এক পাতার ওয়েবসাইট — GitHub Pages এর জন্য প্রস্তুত।" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f172a;
+      --text:#e2e8f0;
+      --muted:#94a3b8;
+      --brand:#0ea5e9; /* sky-500 */
+      --brand-2:#22d3ee; /* cyan-400 */
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --radius:1.25rem;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; scroll-behavior:smooth;}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1000px 600px at 10% -10%, rgba(34,211,238,.08), transparent),
+                  radial-gradient(900px 500px at 110% 10%, rgba(14,165,233,.08), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Container */
+    .container{width:min(1100px, 92vw); margin:0 auto}
+
+    /* Navbar */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:rgba(15,23,42,.6);
+      border-bottom:1px solid rgba(148,163,184,.2);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:.8rem 0}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:700}
+    .brand-dot{width:12px; height:12px; border-radius:9999px; background:linear-gradient(45deg, var(--brand), var(--brand-2)); box-shadow:0 0 20px rgba(34,211,238,.6)}
+    .nav a{opacity:.9}
+    .nav a:hover{opacity:1}
+    .menu{display:flex; gap:1rem; align-items:center}
+    .menu a{padding:.4rem .7rem; border-radius:.6rem}
+    .menu a.active, .menu a:hover{background:rgba(148,163,184,.12)}
+    .menu-toggle{display:none}
+
+    /* Hero */
+    .hero{padding:6rem 0 4rem}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:2rem; align-items:center}
+    .title{font-size:clamp(2rem, 4vw + .5rem, 3.2rem); line-height:1.2; margin:0 0 .6rem}
+    .subtitle{font-size:1.1rem; color:var(--muted); margin:0 0 1.2rem}
+    .cta{display:flex; flex-wrap:wrap; gap:.8rem}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1rem; border-radius:9999px; border:1px solid rgba(148,163,184,.25); background:#0b1a2a; cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#001019; font-weight:700; border:none}
+    .pill{display:inline-flex; align-items:center; gap:.4rem; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:#67e8f9; padding:.3rem .6rem; border-radius:9999px; font-size:.85rem}
+
+    /* Card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02)); border:1px solid rgba(148,163,184,.2); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .card.padded{padding:1.2rem}
+
+    /* Sections */
+    section{padding:4rem 0}
+    .section-title{font-size:1.6rem; margin:0 0 .6rem}
+    .section-sub{color:var(--muted); margin:0 0 1.6rem}
+
+    /* Features */
+    .features{display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem}
+    .feature{padding:1rem}
+    .feature h3{margin:.2rem 0 .4rem; font-size:1.1rem}
+    .kpi{display:inline-block; font-weight:800; letter-spacing:.5px; background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.4); color:#86efac; padding:.2rem .5rem; border-radius:.6rem; font-size:.85rem}
+
+    /* Showcase */
+    .showcase{display:grid; grid-template-columns:repeat(12, 1fr); gap:1rem}
+    .shot{grid-column:span 4; overflow:hidden; border-radius:calc(var(--radius) - .25rem); border:1px solid rgba(148,163,184,.18)}
+    .shot img{aspect-ratio:16/10; object-fit:cover}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem}
+    .price-card{position:relative}
+    .badge{position:absolute; top:.7rem; right:.7rem; font-size:.75rem}
+    .price{font-size:2rem; font-weight:800; margin:.2rem 0}
+    .small{color:var(--muted); font-size:.9rem}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+    .input{width:100%; padding:.8rem 1rem; border-radius:.8rem; border:1px solid rgba(148,163,184,.25); background:#07111f; color:var(--text)}
+    textarea.input{min-height:130px; resize:vertical}
+
+    /* Footer */
+    .footer{padding:2rem 0; color:var(--muted); font-size:.9rem; border-top:1px solid rgba(148,163,184,.15)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr 1fr}
+      .pricing{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .showcase{grid-template-columns:1fr 1fr}
+      .shot{grid-column:span 1}
+    }
+    @media (max-width:640px){
+      .menu{display:none}
+      .menu.open{display:flex; position:absolute; top:60px; left:0; right:0; padding:.6rem; background:rgba(15,23,42,.9); border-bottom:1px solid rgba(148,163,184,.2)}
+      .menu-toggle{display:inline-flex; align-items:center; gap:.4rem; padding:.5rem .8rem; border-radius:.6rem; border:1px solid rgba(148,163,184,.25); background:#0b1a2a}
+      .features{grid-template-columns:1fr}
+      .showcase{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-dot"></span>
+        <span>আপনার ব্র্যান্ড</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">মেনু</button>
+      <div class="menu" id="menu">
+        <a href="#features">ফিচার</a>
+        <a href="#work">কাজ</a>
+        <a href="#pricing">প্রাইসিং</a>
+        <a href="#contact">যোগাযোগ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero container">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">নতুন • দ্রুত লোড হয়</span>
+        <h1 class="title">এক পাতার আধুনিক ওয়েবসাইট—GitHub Pages এ হোস্ট করার জন্য প্রস্তুত।</h1>
+        <p class="subtitle">নিচের টেক্সটগুলো নিজের নামে বদলে দিন, তারপর ফাইলটি <strong>index.html</strong> নামে GitHub এ আপলোড করলেই সাইট লাইভ।</p>
+        <div class="cta">
+          <a class="btn primary" href="#features">শুরু করুন</a>
+          <a class="btn" href="#contact">সাহায্য লাগবে?</a>
+        </div>
+      </div>
+      <div class="card padded">
+        <h3 style="margin-top:0">হাইলাইটস</h3>
+        <ul style="margin:0; padding-left:1.1rem; color:var(--muted)">
+          <li>একই ফাইলে HTML + CSS + JS</li>
+          <li>মোবাইল ফাস্ট ডিজাইন</li>
+          <li>স্মুথ স্ক্রল + স্টিকি ন্যাভ</li>
+          <li>এসইও মেটা ট্যাগ যুক্ত</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section id="features" class="container">
+    <h2 class="section-title">আপনি কী পাবেন?</h2>
+    <p class="section-sub">এই সেকশনগুলো নিজের মত করে এডিট করুন।</p>
+    <div class="features">
+      <div class="card feature">
+        <span class="kpi">দ্রুত</span>
+        <h3>লাইটওয়েট কোড</h3>
+        <p>কোনো লাইব্রেরি ছাড়াই ক্লিন, দ্রুত লোডিং টেমপ্লেট।</p>
+      </div>
+      <div class="card feature">
+        <span class="kpi" style="background:rgba(14,165,233,.12); border-color:rgba(14,165,233,.4); color:#7dd3fc">রেসপনসিভ</span>
+        <h3>সব স্ক্রিনে ফিট</h3>
+        <p>মোবাইল, ট্যাব, ডেস্কটপ—সবখানে সুন্দর দেখায়।</p>
+      </div>
+      <div class="card feature">
+        <span class="kpi" style="background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.45); color:#facc15">এডিট ফ্রেন্ডলি</span>
+        <h3>সহজ কাস্টমাইজ</h3>
+        <p>টেক্সট + কালার পরিবর্তন করুন, সাথে সাথে রেজাল্ট দেখুন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section id="work" class="container">
+    <h2 class="section-title">কাজের নমুনা</h2>
+    <p class="section-sub">ইমেজ/স্ক্রিনশট যোগ করতে চাইলে <code>&lt;img src=\"...\" alt=\"...\" /&gt;</code> বদলে দিন।</p>
+    <div class="showcase">
+      <figure class="shot card"><img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=1200&auto=format&fit=crop" alt="Sample 1"></figure>
+      <figure class="shot card"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop" alt="Sample 2"></figure>
+      <figure class="shot card"><img src="https://images.unsplash.com/photo-1504691342899-9d7eea6fc6f1?q=80&w=1200&auto=format&fit=crop" alt="Sample 3"></figure>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="container">
+    <h2 class="section-title">প্রাইসিং (ডেমো)</h2>
+    <p class="section-sub">নিজের সার্ভিস থাকলে এখানে প্ল্যানগুলো লিখুন।</p>
+    <div class="pricing">
+      <div class="card price-card padded">
+        <span class="badge pill">স্টার্টার</span>
+        <div class="price">৳০</div>
+        <p class="small">সিম্পল এক পাতার সাইট</p>
+        <ul style="padding-left:1.1rem">
+          <li>বেসিক সেকশন</li>
+          <li>ইজি কাস্টমাইজ</li>
+          <li>GitHub Pages হোস্ট</li>
+        </ul>
+        <a class="btn" href="#contact">শুরু করুন</a>
+      </div>
+      <div class="card price-card padded" style="border-color:rgba(34,211,238,.5)">
+        <span class="badge pill" style="background:rgba(34,211,238,.15); border-color:rgba(34,211,238,.6); color:#67e8f9">পপুলার</span>
+        <div class="price">৳১৯৯৯</div>
+        <p class="small">ব্র্যান্ডেড সাইট + সাপোর্ট</p>
+        <ul style="padding-left:1.1rem">
+          <li>কাস্টম কালার/লোগো</li>
+          <li>অ্যাসেট অপ্টিমাইজ</li>
+          <li>ডোমেইন কানেক্ট সাহায্য</li>
+        </ul>
+        <a class="btn primary" href="#contact">অর্ডার দিন</a>
+      </div>
+      <div class="card price-card padded">
+        <span class="badge pill" style="background:rgba(245,158,11,.15); border-color:rgba(245,158,11,.5); color:#fde68a">প্রো</span>
+        <div class="price">৳৪৯৯৯</div>
+        <p class="small">এক্সট্রা পেজ + ফর্ম</p>
+        <ul style="padding-left:1.1rem">
+          <li>ব্লগ/মাল্টি-পেজ</li>
+          <li>অ্যানালিটিক্স সেটআপ</li>
+          <li>বেসিক এসইও</li>
+        </ul>
+        <a class="btn" href="#contact">কথা বলুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <h2 class="section-title">যোগাযোগ করুন</h2>
+    <p class="section-sub">নিচের ফর্মটি আপনার ইমেইলে যাবে। চাইলে <code>action</code> এ আপনার মেইল অ্যাড্রেস/ফর্ম সার্ভিস দিন।</p>
+    <div class="contact-grid">
+      <form class="card padded" method="post" action="mailto:your@email.com" enctype="text/plain">
+        <input class="input" type="text" name="name" placeholder="নাম" required />
+        <br />
+        <input class="input" type="email" name="email" placeholder="ইমেইল" required />
+        <br />
+        <textarea class="input" name="message" placeholder="মেসেজ" required></textarea>
+        <br />
+        <button class="btn primary" type="submit">সেন্ড করুন</button>
+      </form>
+      <div class="card padded">
+        <h3 style="margin-top:0">অফিস / লোকেশন</h3>
+        <p class="small">আপনার ঠিকানা/ম্যাপ লিঙ্ক দিন।
+          <br/> ফোন: 01XXXXXXXXX
+          <br/> ইমেইল: info@example.com
+        </p>
+        <p class="small">সোশ্যাল: <a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">LinkedIn</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> আপনার ব্র্যান্ড · সর্বস্বত্ব সংরক্ষিত
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu(){
+      const m = document.getElementById('menu');
+      m.classList.toggle('open');
+    }
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Smooth anchor close on click (mobile)
+    document.querySelectorAll('.menu a').forEach(a=>{
+      a.addEventListener('click',()=>{
+        document.getElementById('menu').classList.remove('open');
+      })
+    })
+  </script>
+</body>
+</html>
